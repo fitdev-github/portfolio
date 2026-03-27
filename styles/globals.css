@@ -1,0 +1,119 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html, body {
+    @apply font-sans;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@layer components {
+  .container {
+    @apply max-w-7xl mx-auto px-4;
+  }
+
+  .dark-color {
+    color: rgb(19 19 19);
+  }
+
+  .text-color-base {
+    color: #f59e0b;
+  }
+
+  .menu-item {
+    cursor: pointer;
+    display: flex !important;
+    align-items: center;
+    outline: none;
+  }
+}
+
+/* Burger button */
+.bm-burger-button {
+  width: 36px;
+  height: 30px;
+}
+
+.bm-burger-button button {
+  width: 0 !important;
+}
+
+.bm-burger-bars {
+  background: #ffffff;
+}
+
+.bm-burger-bars-hover {
+  background: #f59e0b;
+}
+
+.bm-cross-button {
+  height: 24px;
+  width: 24px;
+}
+
+.bm-cross {
+  background: none;
+}
+
+.bm-menu-wrap {
+  position: fixed;
+  height: 100%;
+  top: 0;
+}
+
+.bm-menu {
+  background: #111111;
+  padding: 2.5em 1.5em 0;
+  font-size: 1.15em;
+  filter: drop-shadow(0 4px 24px rgba(0, 0, 0, 0.8));
+}
+
+.bm-morph-shape {
+  fill: #111111;
+}
+
+.bm-item-list {
+  color: #fff;
+  padding: 0.8em;
+  font-size: 1.25rem;
+}
+
+.bm-item {
+  display: inline-block;
+}
+
+.bm-overlay {
+  background: rgba(0, 0, 0, 0.7);
+}
+
+/* Amber glow gradient */
+.gradient-01 {
+  background-image: radial-gradient(
+    ellipse at center,
+    rgba(245, 158, 11, 0.15) 0%,
+    transparent 70%
+  );
+  filter: blur(80px);
+}
+
+/* Typewriter cursor blink */
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}
+
+.animate-blink {
+  animation: blink 1s step-end infinite;
+}
+
+/* Mouse glow — hidden on touch devices */
+@media (hover: none) {
+  .mouse-glow {
+    display: none !important;
+  }
+}

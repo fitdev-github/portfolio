@@ -1,0 +1,95 @@
+html {
+  --background: #212226;
+  --primary: rgb(244 63 94 );
+  --line: #a6a7b5;
+}
+
+@tailwind components;
+
+@layer components{
+
+
+article {
+    padding: 0.25rem 0.5rem 0 1rem;
+   @apply bg-dark-900;
+}
+dl {
+    display: grid;
+    grid-auto-columns: max-content;
+    grid-auto-flow: column;
+    grid-template-rows: auto auto;
+}
+dl .cell {
+    grid-column: span 2;
+    display: flex;
+    padding: 0 1rem;
+}
+dl .cell:nth-child(2) {
+    grid-column: span 3;
+    justify-content: flex-end;
+}
+dl .cell .cell-content {
+    display: inline-flex;
+    flex-direction: column;
+    border-left: 1px dashed var(--line);
+    position: relative;
+   @apply bg-dark-900;
+}
+dl .cell .cell-content::after {
+    content: '';
+    display: block;
+    background: url('/profile.jpg');
+    height: 0.5rem;
+    width: 0.5rem;
+    position: absolute;
+    left: -0.25rem;
+    border-radius: 50%;
+}
+dl .cell .cell-content dt {
+   @apply bg-dark-900;
+    color: var(--primary);
+    padding-bottom: 0.25em;
+    position: relative;
+    left: -0.25rem;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+dl .cell .cell-content dd {
+   @apply bg-dark-900;
+    margin: 0;
+    position: relative;
+    left: -0.25rem;
+    color: #f4f4f6;
+}
+dl .cell:nth-child(odd) .cell-content {
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--line);
+}
+dl .cell:nth-child(odd) .cell-content::after {
+    bottom: -0.25rem;
+}
+dl .cell:nth-child(odd) .cell-content dd:last-child {
+    padding-bottom: 0.5rem;
+}
+dl .cell:nth-child(even) .cell-content {
+    padding-top: 1rem;
+    position: relative;
+    top: -1px;
+    border-top: 1px solid var(--line);
+}
+dl .cell:nth-child(even) .cell-content::after {
+    top: -0.25rem;
+}
+dl .cell:nth-child(even) .cell-content dt {
+    padding-top: 0.5rem;
+}
+dl .cell:nth-child(even) .cell-content dd {
+    flex-grow: 1;
+}
+dl .cell:last-child .cell-content {
+    border-top-color: transparent;
+    border-bottom-color: transparent;
+}
+
+}
